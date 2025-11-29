@@ -1,0 +1,84 @@
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  default: none
+  enable:
+    # Default linters
+    - errcheck
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+
+    # Style and best practices
+    - misspell
+    - unconvert
+    - unparam
+    - gocritic
+
+    # Security
+    - gosec
+
+    # Performance
+    - prealloc
+
+    # Error handling
+    - nilerr
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+
+linters-settings:
+  errcheck:
+    check-type-assertions: true
+    check-blank: true
+
+  misspell:
+    locale: US
+
+  govet:
+    enable-all: true
+    disable:
+      - fieldalignment  # Too strict for Terraform provider models
+
+  gocritic:
+    enabled-tags:
+      - diagnostic
+      - style
+      - performance
+    disabled-checks:
+      - hugeParam  # Terraform framework passes large structs by value
+
+  gosec:
+    excludes:
+      - G104  # Unhandled errors - covered by errcheck
+
+formatters-settings:
+  gofmt:
+    simplify: true
+
+  goimports:
+    local-prefixes:
+      - github.com/vaintrub/terraform-provider-logto
+
+issues:
+  exclude-rules:
+    # Test files
+    - path: _test\.go
+      linters:
+        - errcheck
+        - gosec
+        - gocritic
+
+    # Example files
+    - path: examples/
+      linters:
+        - errcheck
+
+  max-issues-per-linter: 0
+  max-same-issues: 0

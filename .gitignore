@@ -1,0 +1,29 @@
+# Build output
+terraform-provider-logto
+dist/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+.terraform.lock.hcl
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test
+coverage.out
+
+# Node (commitlint)
+node_modules/
+package-lock.json
+package.json
