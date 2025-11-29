@@ -44,7 +44,7 @@ linters-settings:
   govet:
     enable-all: true
     disable:
-      - fieldalignment  # Too strict for Terraform provider models
+      - fieldalignment # Too strict for Terraform provider models
 
   gocritic:
     enabled-tags:
@@ -52,11 +52,11 @@ linters-settings:
       - style
       - performance
     disabled-checks:
-      - hugeParam  # Terraform framework passes large structs by value
+      - hugeParam # Terraform framework passes large structs by value
 
   gosec:
     excludes:
-      - G104  # Unhandled errors - covered by errcheck
+      - G104 # Unhandled errors - covered by errcheck
 
 formatters-settings:
   gofmt:
